@@ -1,3 +1,60 @@
+
+<?php
+// ==================================
+// DEVICE DETECTION
+// ==================================
+
+$userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+
+$isMobile = preg_match(
+    '/Android|iPhone|iPod|Mobile|Windows Phone|BlackBerry/i',
+    $userAgent
+);
+
+// ==================================
+// DESKTOP: SHOW 404 ERROR
+// ==================================
+
+if (!$isMobile) {
+    http_response_code(404);
+    ?>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>404 - Page Not Found</title>
+        <style>
+            body {
+                margin: 0;
+                font-family: Arial, sans-serif;
+                background: #fff;
+                color: #000;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                text-align: center;
+            }
+            h1 { font-size: 100px; margin: 0; }
+            p { font-size: 26px; }
+        </style>
+    </head>
+    <body>
+        <div>
+            <h1>404</h1>
+            <p>Page not found</p>
+        </div>
+    </body>
+    </html>
+    <?php
+    exit;
+}
+
+// ==================================
+// MOBILE: SHOW LANDING PAGE
+// ==================================
+?>
+
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
